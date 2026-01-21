@@ -15,7 +15,7 @@ def saludar_usuario(nombre, es_premium=False):
 
 # 2. Llamando a la Función
 mensaje = saludar_usuario("Juan", es_premium=True)
-print(mensaje)
+# print(mensaje)
 
 # 3. Funciones para procesar datos (Simulando lógica de backend)
 def calcular_impuesto(monto, tasa=0.21):
@@ -25,9 +25,9 @@ precio_producto = 100
 impuesto = calcular_impuesto(precio_producto)
 total = precio_producto + impuesto
 
-print(f"Producto: ${precio_producto:.2f}") # Agregamos .2f para practicar el formato
-print(f"Impuesto (IVA): ${impuesto:.2f}")
-print(f"Total: ${total:.2f}")
+# print(f"Producto: ${precio_producto:.2f}") # Agregamos .2f para practicar el formato
+# print(f"Impuesto (IVA): ${impuesto:.2f}")
+# print(f"Total: ${total:.2f}")
 
 # --- DESAFÍO 2 ---
 # Crea una función llamada 'procesar_pedido' que reciba una lista de precios.
@@ -39,3 +39,29 @@ print(f"Total: ${total:.2f}")
 # Pista: def procesar_pedido(precios): ...
 
 # Escribe tu código y pruébalo con una lista aquí abajo:
+
+def procesar_pedido(precios):  
+    
+    total = 0
+    descuento = 0.10
+
+    for precio in precios:
+        total += precio
+
+    print(f"total sin descuento {total}")
+
+    if total > 50:
+        descuento_aplicado = total * descuento
+        total = total - (total * descuento)
+        print(f"Total a descontar: {descuento_aplicado:.3f}")
+ 
+    return total
+
+precios = [22, 35, 98, 50, 76]
+total_precio = 0
+for precio in precios: 
+    total_precio += precio
+
+total_con_descuento = procesar_pedido(precios)
+
+print(f"{total_con_descuento:.3f}")
